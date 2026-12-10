@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103231-BD2C-bouras-a363347-prime-multiplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, set $t_n=-4$ and evaluate the continued fraction from the inside out by setting\n\n$$\nt_k=k-\\frac{k+1}{t_{k+1}}\\qquad (k=n-1,n-2,\\ldots,2).\n$$\n\nLet $a(n)$ be the positive denominator of $1/t_2$ in lowest terms. Prove that every prime $p\\ne 5$ that occurs in the sequence occurs at exactly two indices $n\\ge 3$.",
+          "title": "Bouras’s Conjecture 3 on prime multiplicities in OEIS A363347",
+          "value": "The conjecture fixes the full occurrence count of each prime value other than 5 in this continued-fraction denominator sequence."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，令 $t_n=-4$，并由内向外逐层计算连分数\n\n$$\nt_k=k-\\frac{k+1}{t_{k+1}}\\qquad (k=n-1,n-2,\\ldots,2)\n$$\n\n令 $a(n)$ 为 $1/t_2$ 化为最简分数后的正分母。证明每个在数列中出现的素数 $p\\ne 5$都恰好在两个下标 $n\\ge 3$ 处出现。",
+          "title": "Bouras 关于 OEIS A363347 中素数出现次数的猜想 3",
+          "value": "该猜想确定了这个连分数分母数列中除 5 以外每个素数值在全部下标上的出现次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammed Bouras"
+        ],
+        "locator": "COMMENTS (%C), Conjecture 3, “Conjecture 3: Except for 5, the primes all appear exactly twice.” The entry heading (%N) gives the continued fraction with tail −4, and OFFSET (%O) gives the starting index 3.",
+        "path": "README.md",
+        "prior_credit": "Antonio Gracia Llorente’s Theorem 5.11 gives the exact prime multiplicities and implies the conjecture. TrureTuring formalizes the stated claim for occurring primes other than 5.",
+        "revision": "ffb37764a20d24cb3f01ce9c80810b10d6038af9",
+        "sha256": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07"
+      },
+      "state": "preparing",
+      "target_digest": "87a92394759ebdd1182952952c54a439c10cc3f35db53f6833d7073c945de71c"
+    }
+  }
 }
