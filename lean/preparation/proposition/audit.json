@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 the only stage is k = 2. Its input t₃ = −4 gives t₂ = 11/4.",
+      "clause": "right-fold",
+      "conclusion": "The fold computes t₂ by the displayed recurrence with inner numerator k+1 and divisor t_{k+1}.",
+      "definitions": "List.range' 2 (n - 2) lists the indices 2 through n−1 and foldr evaluates their transformations from the inside out.",
+      "dependencies": "The fold uses List.range', List.foldr, and rational arithmetic. The sequence definition supplies the fixed terminal value.",
+      "hypotheses": "The bound n ≥ 3 supplies at least one stage. The denominator definition fixes the terminal argument at −4.",
+      "nonvacuity": "The first index n = 3 gives a nonempty stage list and the fold computes a concrete rational value.",
+      "quantifiers": "For every integer n ≥ 3 the stages run from k = n−1 down through k = 2.",
+      "scope_and_credit": "The recurrence rewrites the continued fraction in the NAME heading of Bouras’s A363347 entry with the same terminal value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For 2 ≤ k < n the stages satisfy t_k > k(k−2)/(k−1). The innermost stage starts above the bound, and for k ≥ 2 the recurrence sends the bound at k+1 to the bound at k and preserves the strict inequality, giving t₂ > 0.",
+      "clause": "reduced-denominator",
+      "conclusion": "bourasA363347Denominator returns the positive denominator of 1/t₂ after reduction.",
+      "definitions": "bourasA363347K takes the reciprocal of the fold and Rat.den gives the positive denominator in lowest terms.",
+      "dependencies": "The reciprocal depends on bourasA363347Nested and the denominator uses Mathlib’s reduced rational representation.",
+      "hypotheses": "The sequence supplies terminal value −4. The innermost stage has t_{n−1} > n−1 and the remaining divisors stay nonzero.",
+      "nonvacuity": "At n = 3 the rational value is 4/11 in lowest terms and the positive denominator is 11.",
+      "quantifiers": "For each n ≥ 3 the fold determines a rational value, whose reciprocal has a unique reduced denominator.",
+      "scope_and_credit": "The A363347 NAME heading specifies the reciprocal with terminal value −4 and identifies its denominator as the sequence value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the existential hypothesis and the counted set include the first index 3 and exclude the indices 0, 1 and 2.",
+      "clause": "rational-domain-and-offset",
+      "conclusion": "Every occurrence lies in the index domain from the source, and every index in that domain can contribute when a(n) = p.",
+      "definitions": "The types in the fold and reciprocal give rational arithmetic. Both occurrences of 3 ≤ n give the source offset.",
+      "dependencies": "The bound uses natural-number ordering and the continued fraction uses the Mathlib rational-number type.",
+      "hypotheses": "The index restriction is 3 ≤ n over the naturals and the continued-fraction divisions take place in ℚ.",
+      "nonvacuity": "The first allowed index gives an eligible value because a(3) = 11 is prime and differs from 5.",
+      "quantifiers": "The source selects every integer n ≥ 3. The same bound on natural numbers selects exactly those indices.",
+      "scope_and_credit": "Bouras’s OEIS entry records 3 as the first index in OFFSET. The frozen README makes the arithmetic domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 5 is outside the scope. Missing primes have no witness and so are outside the applicable cases.",
+      "clause": "eligible-primes",
+      "conclusion": "Every p satisfying all three guards is subject to the multiplicity conclusion in the final clause.",
+      "definitions": "The formulas p.Prime and bourasA363347Denominator n = p identify an occurring prime of this particular sequence.",
+      "dependencies": "The guards use Mathlib natural primality and equality with the reduced denominator at an admissible index.",
+      "hypotheses": "The implication requires p.Prime, p ≠ 5, and a witness n ≥ 3 where the sequence equals p.",
+      "nonvacuity": "The value p = 11 with witness n = 3 meets primality, the exception for 5, and actual occurrence.",
+      "quantifiers": "The outer quantifier ranges over all natural values p and the existential guard ranges over indices n ≥ 3.",
+      "scope_and_credit": "The exception for 5 comes from Conjecture 3. Its wording about primes appearing in the sequence is captured by the occurrence guard.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices below 3 contribute nothing. Singletons and sets with more than two members fail the equality. In Mathlib an infinite set has ncard zero.",
+      "clause": "exact-multiplicity",
+      "conclusion": "The equality Set.ncard = 2 expresses exactly two distinct indices and counts every occurrence in the allowed range.",
+      "definitions": "The set consists of indices where the same denominator function equals p. Set.ncard counts distinct members.",
+      "dependencies": "The conclusion uses Mathlib Set.ncard on a set given by the bound and equality with bourasA363347Denominator.",
+      "hypotheses": "The conclusion applies for each prime p different from 5 with at least one admissible occurrence.",
+      "nonvacuity": "The eligible prime 11 occurs at the first allowed index, so the count obligation has an applicable instance.",
+      "quantifiers": "The set ranges over all natural indices n subject to n ≥ 3 and has no upper cutoff.",
+      "scope_and_credit": "The exact count of two is Bouras’s Conjecture 3. Gracia Llorente’s Theorem 5.11 implies it, and the pinned TrureTuring result proves this guarded count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "766cf72d6890e1cd2d56f79224bba7e54228b974662cbea6e8cf424bbe46aa8f",
+  "repository": "lean4human/L4H-20261210-103231-BD2C-bouras-a363347-prime-multiplicity",
+  "reviewer_operation": "site-review-GGJE3QP31XW5USlVfe39-v7Y8UQm0bPqgefXuLyRFxE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A363347 NAME heading and OFFSET fix the reciprocal rational fraction with terminal value −4 and the starting index 3. The whole text of COMMENTS Conjecture 3 is covered by the prime and occurrence guards, the exception for 5, and the equality giving exactly two distinct indices. The frozen README and fixed Lean text agree on the definitions, assumptions, and conclusion, including the lower index bound in both the existence hypothesis and the counted set.",
+  "source_digest": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07",
+  "target_id": "proposition"
+}

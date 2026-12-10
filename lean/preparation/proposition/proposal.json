@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, set $t_n=-4$ and evaluate the continued fraction from the inside out by setting\n\n$$\nt_k=k-\\frac{k+1}{t_{k+1}}\\qquad (k=n-1,n-2,\\ldots,2).\n$$",
+      "id": "right-fold",
+      "lean_fragment": "def bourasA363347Nested (n : ℕ) (x : ℚ) : ℚ :=\n  (List.range' 2 (n - 2)).foldr (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $1/t_2$ in lowest terms.",
+      "id": "reduced-denominator",
+      "lean_fragment": "def bourasA363347K (n : ℕ) (x : ℚ) : ℚ :=\n  1 / bourasA363347Nested n x\n\ndef bourasA363347Denominator (n : ℕ) : ℕ :=\n  (bourasA363347K n (-4)).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fraction is evaluated in $\\mathbb{Q}$. Indices start at $3$, as in OEIS A363347.",
+      "id": "rational-domain-and-offset",
+      "lean_fragment": "def bourasA363347Nested (n : ℕ) (x : ℚ) : ℚ :=\n  (List.range' 2 (n - 2)).foldr (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) x\n\ndef bourasA363347K (n : ℕ) (x : ℚ) : ℚ :=\n  1 / bourasA363347Nested n x\n\ndef bourasA363347Denominator (n : ℕ) : ℕ :=\n  (bourasA363347K n (-4)).den\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → p ≠ 5 → (∃ n : ℕ, 3 ≤ n ∧ bourasA363347Denominator n = p) →\n    {n : ℕ | 3 ≤ n ∧ bourasA363347Denominator n = p}.ncard = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every prime $p\\ne 5$ that occurs in the sequence",
+      "id": "eligible-primes",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ≠ 5 → (∃ n : ℕ, 3 ≤ n ∧ bourasA363347Denominator n = p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "occurs at exactly two indices $n\\ge 3$.",
+      "id": "exact-multiplicity",
+      "lean_fragment": "{n : ℕ | 3 ≤ n ∧ bourasA363347Denominator n = p}.ncard = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ffb37764a20d24cb3f01ce9c80810b10d6038af9",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition encodes the rational continued fraction with terminal value −4. It says each occurring prime other than 5 occurs at exactly two indices starting from 3.",
+      "credit": "Mohammed Bouras proposed Conjecture 3 in OEIS A363347. Antonio Gracia Llorente gives the full written classification in Theorem 5.11, equation (35). TrureTuring formalizes the guarded multiplicity claim.",
+      "motivation": "Prime values can recur in this continued-fraction denominator sequence. The conjecture asks for their exact multiplicity over the full index range.",
+      "statement": "For each integer $n\\ge 3$, set $t_n=-4$ and evaluate the continued fraction from the inside out by setting\n\n$$\nt_k=k-\\frac{k+1}{t_{k+1}}\\qquad (k=n-1,n-2,\\ldots,2).\n$$\n\nLet $a(n)$ be the positive denominator of $1/t_2$ in lowest terms. Prove that every prime $p\\ne 5$ that occurs in the sequence occurs at exactly two indices $n\\ge 3$.",
+      "title": "Bouras’s Conjecture 3 on prime multiplicities in OEIS A363347"
+    },
+    "zh": {
+      "contribution": "固定命题以 −4 为连分数末值，在有理数域从内向外求值。对每个已出现且不等于 5 的素数，要求从下标 3 起恰有两个下标取到该值。",
+      "credit": "Mohammed Bouras 在 OEIS A363347 中提出猜想 3。Antonio Gracia Llorente 在定理 5.11 的式 (35) 给出完整分类。TrureTuring 的固定声明形式化了已出现素数的计数结论。",
+      "motivation": "这个连分数的最简分母数列中，同一个素数可以在多个下标处出现。原题要求确定其在全部下标上的出现次数。",
+      "statement": "对每个整数 $n\\ge 3$，令 $t_n=-4$，并由内向外逐层计算连分数\n\n$$\nt_k=k-\\frac{k+1}{t_{k+1}}\\qquad (k=n-1,n-2,\\ldots,2)\n$$\n\n令 $a(n)$ 为 $1/t_2$ 化为最简分数后的正分母。证明每个在数列中出现的素数 $p\\ne 5$都恰好在两个下标 $n\\ge 3$ 处出现。",
+      "title": "Bouras 关于 OEIS A363347 中素数出现次数的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103231-BD2C-bouras-a363347-prime-multiplicity",
+  "review_scope": {
+    "boundary_cases": "At n = 3 the fold has one step at k = 2 and a(3) = 11. The exception for 5 and the occurrence guard restrict which primes are counted.",
+    "correspondence": {
+      "conclusion": "For every eligible p, the set of natural indices n ≥ 3 with a(n) = p has cardinality exactly two.",
+      "correspondence": "The fold, reciprocal and reduced denominator give the entry’s sequence. The occurrence guard and Set.ncard equality give the two occurrences claimed in the comments.",
+      "definitions": "The index list runs from 2 to n−1, the rational right fold starts at −4, and the sequence takes the positive reduced denominator of the reciprocal.",
+      "hypotheses": "The value p is a natural prime different from 5 and occurs at some natural index n ≥ 3.",
+      "reviewer": "site-review-GGJE3QP31XW5USlVfe39-v7Y8UQm0bPqgefXuLyRFxE",
+      "scope": "The review covers Bouras’s A363347 Conjecture 3 for the fixed terminal value −4 and the full unbounded index range n ≥ 3.",
+      "source_statement": "The frozen README states Conjecture 3 of OEIS A363347 with the continued fraction from NAME and the first index from OFFSET."
+    },
+    "dependencies": "The frozen target imports Mathlib for rational numbers, natural primality, and Set.ncard. The separate Solution file cites the pinned TrureTuring theorem.",
+    "domains": "The operations are rational. The prime values and counted indices are natural numbers. The lower bound n ≥ 3 gives the same indices as in the manuscript.",
+    "nonvacuity": "At n = 3 the inner value is −4, t₂ = 11/4, and the positive reduced denominator of its reciprocal is 11. Thus 11 is an eligible prime.",
+    "preparer": "site-publication-ffb37764a20d24cb3f01ce9c80810b10d6038af9",
+    "reviewer": "site-review-GGJE3QP31XW5USlVfe39-v7Y8UQm0bPqgefXuLyRFxE",
+    "source_sha256": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07",
+    "target_digest": "87a92394759ebdd1182952952c54a439c10cc3f35db53f6833d7073c945de71c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammed Bouras"
+    ],
+    "locator": "COMMENTS (%C), Conjecture 3, “Conjecture 3: Except for 5, the primes all appear exactly twice.” The entry heading (%N) gives the continued fraction with tail −4, and OFFSET (%O) gives the starting index 3.",
+    "path": "README.md",
+    "prior_credit": "Antonio Gracia Llorente’s Theorem 5.11 gives the exact prime multiplicities and implies the conjecture. TrureTuring formalizes the stated claim for occurring primes other than 5.",
+    "revision": "ffb37764a20d24cb3f01ce9c80810b10d6038af9",
+    "sha256": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07"
+  },
+  "source_digest": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07",
+  "sources": {
+    "README.md": {
+      "sha256": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef bourasA363347Nested (n : ℕ) (x : ℚ) : ℚ :=\n  (List.range' 2 (n - 2)).foldr (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) x\n\ndef bourasA363347K (n : ℕ) (x : ℚ) : ℚ :=\n  1 / bourasA363347Nested n x\n\ndef bourasA363347Denominator (n : ℕ) : ℕ :=\n  (bourasA363347K n (-4)).den\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → p ≠ 5 → (∃ n : ℕ, 3 ≤ n ∧ bourasA363347Denominator n = p) →\n    {n : ℕ | 3 ≤ n ∧ bourasA363347Denominator n = p}.ncard = 2\n",
+    "state": "preparing",
+    "target_digest": "87a92394759ebdd1182952952c54a439c10cc3f35db53f6833d7073c945de71c"
+  },
+  "target_id": "proposition"
+}

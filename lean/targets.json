@@ -24,6 +24,30 @@
           "value": "该猜想确定了这个连分数分母数列中除 5 以外每个素数值在全部下标上的出现次数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 the fold has one step at k = 2 and a(3) = 11. The exception for 5 and the occurrence guard restrict which primes are counted.",
+        "correspondence": {
+          "conclusion": "For every eligible p, the set of natural indices n ≥ 3 with a(n) = p has cardinality exactly two.",
+          "correspondence": "The fold, reciprocal and reduced denominator give the entry’s sequence. The occurrence guard and Set.ncard equality give the two occurrences claimed in the comments.",
+          "definitions": "The index list runs from 2 to n−1, the rational right fold starts at −4, and the sequence takes the positive reduced denominator of the reciprocal.",
+          "hypotheses": "The value p is a natural prime different from 5 and occurs at some natural index n ≥ 3.",
+          "reviewer": "site-review-GGJE3QP31XW5USlVfe39-v7Y8UQm0bPqgefXuLyRFxE",
+          "scope": "The review covers Bouras’s A363347 Conjecture 3 for the fixed terminal value −4 and the full unbounded index range n ≥ 3.",
+          "source_statement": "The frozen README states Conjecture 3 of OEIS A363347 with the continued fraction from NAME and the first index from OFFSET."
+        },
+        "dependencies": "The frozen target imports Mathlib for rational numbers, natural primality, and Set.ncard. The separate Solution file cites the pinned TrureTuring theorem.",
+        "domains": "The operations are rational. The prime values and counted indices are natural numbers. The lower bound n ≥ 3 gives the same indices as in the manuscript.",
+        "evidence": {
+          "audit_sha256": "95f1636a63b750ba103a87fe70cb6145ecf1b479818bcbd4e2e31b894c2d6196",
+          "owner_pull_request": 1,
+          "proposal_sha256": "766cf72d6890e1cd2d56f79224bba7e54228b974662cbea6e8cf424bbe46aa8f"
+        },
+        "nonvacuity": "At n = 3 the inner value is −4, t₂ = 11/4, and the positive reduced denominator of its reciprocal is 11. Thus 11 is an eligible prime.",
+        "preparer": "site-publication-ffb37764a20d24cb3f01ce9c80810b10d6038af9",
+        "reviewer": "site-review-GGJE3QP31XW5USlVfe39-v7Y8UQm0bPqgefXuLyRFxE",
+        "source_sha256": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07",
+        "target_digest": "87a92394759ebdd1182952952c54a439c10cc3f35db53f6833d7073c945de71c"
+      },
       "source": {
         "authors": [
           "Mohammed Bouras"
@@ -34,7 +58,7 @@
         "revision": "ffb37764a20d24cb3f01ce9c80810b10d6038af9",
         "sha256": "cb63dfcbadcaea6469172d29cec1ca1ac28ad84e098302fc23f12d34a7652d07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "87a92394759ebdd1182952952c54a439c10cc3f35db53f6833d7073c945de71c"
     }
   }
